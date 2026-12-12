@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HERO LEGENDS RPG</title>
+<style>
+:root{--bg:#21184f;--panel:#51439a;--panel2:#695bb4;--gold:#ffd45a;--cyan:#a9a0ff;--pink:#ff668c;--text:#f8f6ff;--muted:#d4cef4}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#8c80d4 0%,#5b4ba6 48%,#292052 100%);color:var(--text);font:16px system-ui,Segoe UI,sans-serif}
+header{padding:18px 4vw;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #ffffff20;background:linear-gradient(90deg,#30265f,#514397);position:sticky;top:0;z-index:5}
+.logo{font-weight:1000;letter-spacing:1px;font-size:clamp(18px,3vw,28px);color:var(--gold);text-shadow:0 3px #9b5c18}.logo span{color:white}
+.stats{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#342b70;border:1px solid #ffffff35;border-radius:9px;padding:8px 12px;font-weight:800}
+main{max-width:1200px;margin:auto;padding:24px 4vw 60px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.panel{background:linear-gradient(145deg,#6154ad,#403477);border:1px solid #ffffff35;border-radius:14px;padding:20px;box-shadow:0 14px 35px #0005}
+h1{font-size:clamp(30px,5vw,54px);line-height:1;margin:8px 0 14px}h2{margin:0 0 14px;color:var(--gold)}p{color:var(--muted);line-height:1.5}
+.tag{display:inline-block;background:#ff668c22;color:#ff9bb2;border:1px solid #ff668c66;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:900}
+.avatarWrap{display:flex;align-items:center;justify-content:center;min-height:270px;background:radial-gradient(circle,#527fc0 0,#263d68 45%,#192947 75%);border-radius:16px;position:relative;overflow:hidden}
+.avatar{font-size:120px;filter:drop-shadow(0 12px 5px #0006);animation:bob 2.4s infinite ease-in-out}@keyframes bob{50%{transform:translateY(-9px) rotate(2deg)}}
+.levelbar{height:12px;background:#101a30;border-radius:20px;overflow:hidden;margin:8px 0}.levelbar i{display:block;height:100%;background:linear-gradient(90deg,#56d9ef,#8dffbd);width:0%;transition:.3s}
+button{border:0;border-radius:12px;padding:11px 15px;background:var(--gold);color:#34240a;font-weight:900;cursor:pointer;box-shadow:0 4px #b27c20;transition:.15s}button:hover{transform:translateY(-2px);filter:brightness(1.08)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.secondary{background:#58e0e8;box-shadow:0 4px #238c9c}.danger{background:#ff668c;box-shadow:0 4px #a83256;color:#fff}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.city-card{background:linear-gradient(145deg,#6457ad,#39306f);border:1px solid #ffffff24;border-radius:16px;padding:15px;margin:14px 0}.city-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.mission-row{display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:center;background:#342b70;border:1px solid #ffffff16;border-radius:12px;padding:11px;margin-top:9px}.mission-row .emoji{font-size:28px}.mission-row p{margin:3px 0;font-size:13px}.locked{opacity:.55}.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.skill-card{background:#101a30;padding:12px;border-radius:12px;text-align:center}.skill-card button{margin-top:8px}@media(max-width:600px){.mission-row{grid-template-columns:34px 1fr}.mission-row button{grid-column:1/-1}.skill-grid{grid-template-columns:1fr}}.mission{display:flex;flex-direction:column;gap:8px}.mission .emoji{font-size:38px}.mission button{margin-top:auto}.muted{color:var(--muted);font-size:13px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{background:#24385f;color:white;box-shadow:none}.tab.active{background:var(--cyan);color:#102039}
+.view{display:none}.view.active{display:block}
+.menu-home{max-width:760px;margin:10px auto 24px;padding:0;background:linear-gradient(180deg,#7e72c8,#55469d);border:2px solid #a99ce9;border-radius:10px;overflow:hidden;box-shadow:0 12px 30px #21164b66}
+.menu-title{padding:14px 18px;background:#514397;font-size:20px;font-weight:900}.menu-list{display:flex;flex-direction:column}
+.menu-entry{display:flex;align-items:center;gap:15px;width:100%;min-height:68px;text-align:left;padding:9px 18px;border-radius:0;background:linear-gradient(90deg,#8277ce,#6658b2);color:#fff;box-shadow:inset 0 -1px #ffffff22;font-size:clamp(16px,3.8vw,22px);font-weight:500}
+.menu-entry:nth-child(even){background:linear-gradient(90deg,#7468bd,#5b4da5)}.menu-entry:hover{filter:brightness(1.13);transform:none}
+.menu-entry .menu-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#fff4d7,#e0a84e);border:3px solid #f9d78b;font-size:27px;flex:none}
+.menu-entry .menu-note{margin-left:auto;font-size:11px;color:#e4defe}.screen-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.back-button{background:#30265f;color:#fff;box-shadow:none;border:1px solid #ffffff44}
+.item{background:#172541;border:1px solid #ffffff20;border-radius:12px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+input{background:#101a30;border:1px solid #ffffff30;color:white;border-radius:10px;padding:11px;width:100%;margin:7px 0}
+.mode-screen{display:none;animation:screenIn .45s ease both}.mode-screen.active{display:block}
+@keyframes screenIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.enter-overlay{position:fixed;inset:0;background:radial-gradient(circle at 50% 42%,#7564c8 0%,#283a70 42%,#10172b 78%);z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;overflow:hidden;animation:fadeAway .75s 2.65s forwards}
+.enter-overlay:before,.enter-overlay:after{content:"";position:absolute;width:55vmax;height:55vmax;border:2px solid #ffe28a55;border-radius:50%;animation:portal 2.2s ease-out infinite}
+.enter-overlay:after{animation-delay:.7s}
+.enter-hero{font-size:clamp(76px,17vw,150px);filter:drop-shadow(0 0 22px #ffe28a);animation:heroEntrance 1.2s cubic-bezier(.2,1.4,.4,1) both;z-index:1}
+.enter-logo{z-index:1;letter-spacing:2px}.enter-sub{z-index:1}
+.enter-skip{z-index:2;margin-top:26px;background:#ffe28a;color:#30204f;border:2px solid #fff7;box-shadow:0 5px #a66a26}
+@keyframes portal{from{transform:scale(.25);opacity:.9}to{transform:scale(1.5);opacity:0}}
+@keyframes heroEntrance{0%{transform:translateY(90px) scale(.3) rotate(-15deg);opacity:0}65%{transform:translateY(-12px) scale(1.12) rotate(4deg);opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.enter-overlay,.enter-hero,.enter-overlay:before,.enter-overlay:after{animation:none}.enter-overlay{animation:fadeAway .2s 1s forwards}}
+.enter-logo{font-size:clamp(32px,8vw,72px);font-weight:1000;color:var(--gold);text-shadow:0 6px #9b5c18;animation:logoPop .8s cubic-bezier(.2,1.4,.4,1)}
+.enter-sub{color:#fff;letter-spacing:4px;font-weight:900;margin-top:10px}
+@keyframes logoPop{from{transform:scale(.3) rotate(-8deg);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes fadeAway{to{opacity:0;visibility:hidden;pointer-events:none}}
+.duel-stage{display:flex;align-items:center;justify-content:space-around;gap:8px;background:linear-gradient(180deg,#253e68,#111b32);border-radius:16px;padding:24px 10px;overflow:hidden}
+.fighter{font-size:clamp(54px,12vw,100px);filter:drop-shadow(0 10px 5px #0008)}
+.fighter.left{animation:heroStrike 1.1s infinite alternate}.fighter.right{animation:villainStrike 1.1s infinite alternate}
+@keyframes heroStrike{to{transform:translateX(24px) rotate(12deg)}}@keyframes villainStrike{to{transform:translateX(-24px) rotate(-12deg)}}
+.versus{font-size:26px;font-weight:1000;color:var(--gold);animation:pulse .8s infinite alternate}@keyframes pulse{to{transform:scale(1.25);text-shadow:0 0 18px var(--gold)}}
+.shop-card{background:#3b3279;border:1px solid #ffffff22;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.shop-icon{font-size:42px}.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.shop-grid{grid-template-columns:1fr}}
+.log{background:#30275f;border-radius:12px;padding:12px;max-height:170px;overflow:auto;font-size:13px;color:#c8d6ef}.log div{padding:5px 0;border-bottom:1px solid #ffffff12}
+.rank{display:grid;grid-template-columns:50px 1fr auto;gap:10px;align-items:center;padding:12px;border-bottom:1px solid #ffffff15}
+footer{text-align:center;color:#8fa0c2;padding:24px;font-size:12px}
+@media(max-width:760px){.menu-home{margin:0 -2vw 18px;border-radius:0}.menu-entry{min-height:66px;padding:8px 13px}.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.stats{font-size:12px}header{align-items:flex-start;flex-direction:column}.avatar{font-size:100px}}
+
+.energy-modal{position:fixed;inset:0;background:#09071acc;z-index:50;display:none;align-items:center;justify-content:center;padding:14px}.energy-modal.open{display:flex}.energy-window{width:min(620px,100%);max-height:92vh;overflow:auto;background:#fffdf1;color:#57321d;border:5px solid #eee4c7;border-radius:18px;box-shadow:0 18px 60px #0009}.energy-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:2px solid #e8dfc8;font-size:clamp(20px,5vw,30px);font-weight:1000;color:#71331e}.energy-close{background:#e64b46;color:white;box-shadow:0 4px #a92d2b;border-radius:50%;width:42px;height:42px;padding:0;font-size:23px}.energy-content{margin:14px;padding:12px;background:#e8ebdc;border-radius:16px}.energy-subtitle{text-align:center;color:#64913c;font-weight:1000;font-size:20px;margin:5px 0 14px}.energy-offer{display:grid;grid-template-columns:82px 1fr;gap:12px;align-items:center;padding:12px 8px;border-bottom:1px solid #cbd0bf}.energy-can{font-size:54px;text-align:center}.energy-discount{font-size:30px;font-weight:1000;color:#24251c}.energy-duration{font-size:17px;color:#777;margin:2px 0 8px}.energy-buy{width:100%;background:linear-gradient(#ff9c19,#ed6900);color:white;box-shadow:0 4px #b84d00;border-radius:8px;font-size:17px}.timer-panel{background:#342b70;border:1px solid #ffffff35;border-radius:12px;padding:12px;margin:12px 0}.activity-status{font-weight:900;color:#ffe28a}.timer-track{height:10px;background:#211a4a;border-radius:10px;overflow:hidden;margin-top:8px}.timer-track i{display:block;height:100%;background:linear-gradient(90deg,#ffe16b,#69e9ba);width:0}.work-choice{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.work-choice select{padding:10px;border-radius:9px;background:#30275f;color:white;border:1px solid #ffffff55}@media(max-width:480px){.energy-offer{grid-template-columns:60px 1fr}.energy-can{font-size:42px}.energy-content{margin:8px;padding:8px}}
+
+.hero-showcase{display:grid;grid-template-columns:minmax(145px,.8fr) minmax(220px,1.3fr) minmax(190px,.9fr);gap:12px;align-items:stretch;margin-top:14px}
+.hero-side{display:flex;flex-direction:column;gap:8px;justify-content:center}
+.gear-slot{background:linear-gradient(145deg,#352c67,#201b42);border:1px solid #a99be966;border-radius:12px;padding:9px;min-height:72px;display:flex;gap:8px;align-items:center}
+.gear-slot .gear-icon{font-size:28px;width:36px;text-align:center}
+.gear-slot small{display:block;color:#c8c0ec;font-size:11px}
+.gear-slot b{font-size:12px}
+.hero-stage{position:relative;min-height:330px;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 50% 78%,#f6bd4c55 0%,transparent 38%),linear-gradient(145deg,#58452f,#241c2d 60%,#17162b);border:1px solid #f3d18c55}
+.hero-stage:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 48px,#ffffff08 49px 51px);pointer-events:none}
+.hero-halo{position:absolute;width:190px;height:190px;border-radius:50%;background:#ffe18b22;filter:blur(12px)}
+.hero-figure{position:relative;z-index:1;font-size:clamp(92px,15vw,150px);filter:drop-shadow(0 12px 8px #0009);animation:bob 2.4s infinite ease-in-out}
+.hero-stage-name{z-index:1;font-weight:1000;text-shadow:0 2px 5px #000;margin-top:8px}
+.hero-stage-title{z-index:1;color:#ffdc76;font-size:12px;text-align:center;padding:0 8px}
+.hero-progress{background:#211b42;border:1px solid #ffffff24;border-radius:13px;padding:14px;margin-top:12px}
+.hero-progress-head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.progress-track{height:13px;border-radius:20px;background:#111329;overflow:hidden;margin:9px 0}
+.progress-track i{display:block;height:100%;background:linear-gradient(90deg,#43c7e9,#b8ff83,#ffd65a);transition:width .3s}
+.gear-inventory{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.gear-card{background:#29234f;border:1px solid #ffffff24;border-radius:11px;padding:10px}
+.gear-card button{width:100%;margin-top:8px;font-size:12px;padding:8px}
+.rank-row{display:grid;grid-template-columns:42px 1fr auto;gap:9px;align-items:center;padding:10px;border-bottom:1px solid #ffffff16}
+.rank-row.me{background:#6b5bb055;border:1px solid #ffe07899;border-radius:10px}
+.rank-row .rank-avatar{font-size:22px;text-align:center}
+.rank-row .rank-detail small{display:block;color:#c8c0ec;font-size:11px}
+.rank-row .rank-points{font-weight:900;font-size:13px;white-space:nowrap}
+.rank-top{color:#ffdf78;font-weight:1000}
+@media(max-width:700px){.hero-showcase{grid-template-columns:1fr 1fr}.hero-stage{grid-column:1/-1;grid-row:1;min-height:270px}.hero-side.left{grid-column:1}.hero-side.right{grid-column:2}.gear-slot{min-height:64px;padding:7px}.gear-slot .gear-icon{font-size:24px;width:28px}.rank-row{grid-template-columns:34px 1fr auto;padding:8px}.rank-row .rank-points{font-size:12px}}
+
+
+.team-room{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.5fr);gap:14px;align-items:stretch}
+.team-info{background:linear-gradient(145deg,#51477c,#30284f);border:1px solid #ffffff25;border-radius:14px;padding:14px}
+.team-banner{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.team-crest{width:66px;height:66px;border-radius:18px;background:linear-gradient(145deg,#fff3a7,#d9a83c);display:grid;place-items:center;font-size:38px;color:#30254c;box-shadow:0 4px 14px #0005}
+.team-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.team-tabs button,.emblem-choice{border:1px solid #ffffff30;background:#30284f;color:#fff;border-radius:22px;padding:9px 13px;font-weight:800}
+.team-tabs button.active,.emblem-choice.active{background:linear-gradient(135deg,#9b80ed,#6653ba);border-color:#cfc0ff}
+.team-room-scene{min-height:330px;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 50% 80%,#d79b4d55,transparent 45%),linear-gradient(145deg,#66533e,#35364d 55%,#1d2033);border:1px solid #ffffff2b}
+.team-table{margin:auto;width:min(90%,430px);min-height:100px;border-radius:50% 50% 14px 14px;background:linear-gradient(160deg,#c58a4b,#704322);border:8px solid #4a2d1b;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 16px 20px #0008}
+.team-member-avatar{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:27px}
+.team-member-avatar small{font-size:10px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000}
+.team-status{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#111827b8;padding:10px;border-radius:10px}
+.team-member-row{display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid #ffffff1c}
+.team-member-row .member-icon{font-size:26px}
+.team-member-row small{display:block;color:#c9c4df}
+.emblem-grid{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.emblem-choice{font-size:25px;border-radius:12px;width:52px;height:52px;padding:0}
+.team-form{display:grid;gap:10px}
+.team-form input,.team-form textarea{width:100%;border:1px solid #ffffff40;border-radius:10px;background:#201b3d;color:white;padding:12px}
+@media(max-width:700px){.team-room{grid-template-columns:1fr}.team-room-scene{min-height:270px}}
+
+.chat-panel{padding:16px}
+.chat-notice{background:#30284f;border:1px solid #9d87ee66;border-radius:12px;padding:12px;margin-bottom:14px;line-height:1.45}
+.chat-notice span,.chat-footnote{color:#c9c4df;font-size:12px}
+.chat-tabs{display:flex;gap:8px;margin:12px 0}
+.chat-tabs button{background:#30284f;color:white;border:1px solid #ffffff30;border-radius:22px;padding:10px 14px;font-weight:800}
+.chat-tabs button.active{background:linear-gradient(135deg,#9b80ed,#6653ba);border-color:#d8ccff}
+.chat-layout{display:grid;grid-template-columns:minmax(160px,.7fr) minmax(0,1.5fr);gap:12px}
+.chat-players,.chat-conversation{background:#211b3d;border:1px solid #ffffff22;border-radius:13px;padding:12px;min-width:0}
+.chat-players h3{margin:2px 0 12px}
+.chat-player{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #ffffff1b}
+.chat-player>span{font-size:26px}.chat-player small{display:block;color:#c9c4df;font-size:11px}
+.offline-dot{width:9px;height:9px;border-radius:50%;background:#8b8b99;margin-left:auto}
+.chat-offline{font-size:12px;color:#c9c4df;padding:12px 2px;line-height:1.4}
+.chat-conversation{display:flex;flex-direction:column;min-height:330px}
+.chat-conversation-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid #ffffff20;padding-bottom:9px}
+.chat-conversation-head small{color:#c9c4df}
+.chat-messages{flex:1;min-height:190px;max-height:360px;overflow:auto;padding:10px 2px}
+.chat-empty{text-align:center;color:#c9c4df;padding:45px 8px}
+.chat-bubble{background:#403568;border:1px solid #ffffff20;border-radius:12px;padding:9px 11px;margin:7px 0;max-width:90%;overflow-wrap:anywhere}
+.chat-bubble.mine{margin-left:auto;background:#594b91}
+.chat-bubble small{display:block;color:#d4cbed;font-size:10px;margin-bottom:3px}
+.chat-compose{display:flex;gap:7px}
+.chat-compose input{flex:1;min-width:0;background:#141126;color:white;border:1px solid #ffffff40;border-radius:10px;padding:12px}
+.chat-compose button{background:#a97818;color:white;border:1px solid #f6c75a;border-radius:10px;padding:10px 13px;font-weight:800}
+@media(max-width:620px){.chat-layout{grid-template-columns:1fr}.chat-players{order:2}.chat-conversation{order:1}}
+</style></head>
+<body>
+<div class="enter-overlay" id="entryAnimation" role="dialog" aria-label="Abertura HERO LEGENDS RPG">
+ <div class="enter-hero">🦸</div>
+ <div class="enter-logo">HERO LEGENDS</div>
+ <div class="enter-sub">RPG • A JORNADA COMEÇA AGORA</div>
+ <button class="enter-skip" onclick="dismissEntry()">ENTRAR NO JOGO ▶</button>
+</div>
+<header><div class="logo">★ HERO <span>LEGENDS</span> RPG</div><div class="stats"><div class="pill">🪙 <b id="coins">120</b></div><div class="pill">💎 <b id="gems">5</b></div><div class="pill">⚡ Energia: <b id="energyValue">100/100</b> <small id="energyTimer" style="color:#b7c4df">energia cheia</small></div></div></header>
+<main>
+<section id="home" class="view active"><div class="menu-home"><div class="menu-title">☰ HERO LEGENDS — MENU PRINCIPAL</div><div class="menu-list">
+<button class="menu-entry" onclick="showTab('profile')"><span class="menu-icon">🦸</span><span>Seu herói</span><span class="menu-note">Perfil e atributos</span></button>
+<button class="menu-entry" onclick="showTab('missions')"><span class="menu-icon">📜</span><span>Missões</span><span class="menu-note">8 cidades • 24 missões</span></button>
+<button class="menu-entry" onclick="showTab('shop')"><span class="menu-icon">🎒</span><span>Brechó</span><span class="menu-note">Loja de equipamentos</span></button>
+<button class="menu-entry" onclick="showTab('arena')"><span class="menu-icon">🥊</span><span>Duelos &amp; Ligas</span><span class="menu-note">Arena de combate</span></button>
+<button class="menu-entry" onclick="showTab('work')"><span class="menu-icon">📋</span><span>Trabalho</span><span class="menu-note">Ganhe moedas</span></button>
+<button class="menu-entry" onclick="showTab('training')"><span class="menu-icon">🏋️</span><span>Treino</span><span class="menu-note">Evolua atributos</span></button>
+<button class="menu-entry" onclick="showTab('special')"><span class="menu-icon">✨</span><span>Missões especiais</span><span class="menu-note">Desafios extras</span></button>
+<button class="menu-entry" onclick="showTab('energy')"><span class="menu-icon">⚡</span><span>Energético</span><span class="menu-note">Recuperar energia</span></button>
+<button class="menu-entry" onclick="showTab('team')"><span class="menu-icon">🛡️</span><span>Seu time</span><span class="menu-note">Equipe de heróis</span></button>
+<button class="menu-entry" onclick="showTab('chat')"><span class="menu-icon">💬</span><span>Chat entre jogadores</span><span class="menu-note">Conversas e mensagens</span></button>
+<button class="menu-entry" onclick="showTab('ranking')"><span class="menu-icon">🏆</span><span>Lista de ranking</span><span class="menu-note">Classificação semanal</span></button>
+</div></div><p style="text-align:center;color:#f1edff">Escolha uma área. Cada opção abre sua própria tela.</p></section>
+<section id="profile" class="view">
+<div class="screen-heading"><h2>🦸 Seu herói</h2><button class="back-button" onclick="showTab('home')">← Menu</button></div>
+<div class="panel">
+ <div class="hero-progress">
+  <div class="hero-progress-head"><b id="displayName">Capitão Café</b><span class="tag" id="heroTitle">Herói Novato</span></div>
+  <div class="hero-progress-head" style="margin-top:10px"><b id="levelLabel">Nível 1</b><span><b id="xpLabel">0</b>/100 XP</span></div>
+  <div class="progress-track"><i id="xpBar" style="width:0%"></i></div>
+  <div class="muted" id="levelNextText">100 XP para o próximo nível</div>
+ </div>
+ <div class="hero-showcase">
+  <div class="hero-side left">
+   <div class="gear-slot"><span class="gear-icon" id="gearHeadIcon">🧢</span><div><small>CABEÇA</small><b id="gearHeadName">Vazio</b></div></div>
+   <div class="gear-slot"><span class="gear-icon" id="gearBodyIcon">🦺</span><div><small>ROUPA</small><b id="gearBodyName">Vazio</b></div></div>
+   <div class="gear-slot"><span class="gear-icon" id="gearBackIcon">🧣</span><div><small>COSTAS</small><b id="gearBackName">Vazio</b></div></div>
+   <div class="gear-slot"><span class="gear-icon" id="gearHandsIcon">🧤</span><div><small>MÃOS</small><b id="gearHandsName">Vazio</b></div></div>
+  </div>
+  <div class="hero-stage"><div class="hero-halo"></div><div class="hero-figure" id="avatar">🦸</div><div class="hero-stage-name" id="stageHeroName">Capitão Café</div><div class="hero-stage-title" id="stageHeroTitle">Herói Novato</div></div>
+  <div class="hero-side right">
+   <div class="gear-slot"><span class="gear-icon" id="gearFaceIcon">🕶️</span><div><small>ROSTO</small><b id="gearFaceName">Vazio</b></div></div>
+   <div class="gear-slot"><span class="gear-icon" id="gearLegsIcon">👖</span><div><small>PERNAS</small><b id="gearLegsName">Vazio</b></div></div>
+   <div class="gear-slot"><span class="gear-icon" id="gearFeetIcon">🥾</span><div><small>PÉS</small><b id="gearFeetName">Vazio</b></div></div>
+   <div class="gear-slot"><span class="gear-icon" id="gearAccessoryIcon">✨</span><div><small>ACESSÓRIO</small><b id="gearAccessoryName">Vazio</b></div></div>
+  </div>
+ </div>
+ <div class="row" style="margin-top:14px;flex-wrap:wrap"><span>⭐ XP total: <b id="totalxp">0</b></span><span>🏅 Vitórias: <b id="wins">0</b></span><span>💪 Força: <b id="strength">5</b></span><span>🛡️ Defesa: <b id="defense">3</b></span></div>
+ <div class="actions"><button onclick="editHeroName()">✏️ Alterar nome</button><button class="secondary" onclick="claimDaily()">🎁 Recompensa diária</button></div>
+ <div class="muted" id="statsText">Força 5 • Defesa 3 • Energia 100</div>
+</div>
+<div class="panel" style="margin-top:14px"><h2>🎒 Equipamentos e roupas</h2><p>Veja tudo o que você comprou e escolha o que seu herói vai vestir. Os itens equipados aparecem nos espaços ao redor do personagem.</p><div id="heroGearInventory" class="gear-inventory"></div></div>
+</section>
+<section id="missions" class="view">
+ <div class="screen-heading"><h2>🗺️ Jornada pelo Ceará</h2><button class="back-button" onclick="showTab(&quot;home&quot;)">← Menu</button></div><p>Explore 8 cidades, complete 3 missões em cada uma e avance até a batalha final na Última Fortaleza. As cidades são desbloqueadas em sequência.</p>
+ <div class="panel"><div class="row"><b>Progresso da campanha</b><b id="campaignProgress">0/24 missões</b></div><div class="levelbar"><i id="campaignBar"></i></div><div class="muted" id="campaignHint">Sua aventura começa em Juazeiro do Norte.</div></div>
+ <div class="timer-panel">💡 Você pode manter um turno de trabalho ativo enquanto realiza missões. As recompensas e os cronômetros funcionam separadamente.</div><div id="missionTaskStatus" class="timer-panel">Nenhuma missão em andamento.</div><div id="cityMissionList"></div>
+ <div class="panel" style="margin-top:18px"><h2>⭐ Árvore de habilidades</h2><p>Ao subir cada nível, você recebe 3 pontos para distribuir entre força, defesa e vida.</p><div class="row"><b>Pontos disponíveis</b><span class="tag" id="skillPoints">0 pontos</span></div><div class="skill-grid" style="margin-top:12px"><div class="skill-card">💪<br><b>Força</b><p>Atual: <b id="skillStrength">5</b></p><button onclick="spendSkill('str')">+1 Força</button></div><div class="skill-card">🛡️<br><b>Defesa</b><p>Atual: <b id="skillDefense">3</b></p><button onclick="spendSkill('def')">+1 Defesa</button></div><div class="skill-card">❤️<br><b>Vida máxima</b><p>Atual: <b id="skillHealth">100</b></p><button onclick="spendSkill('health')">+10 Vida</button></div></div></div>
+</section>
+<section id="arena" class="view"><div class="screen-heading"><h2>⚔️ Arena de duelos</h2><button class="back-button" onclick="showTab(&quot;home&quot;)">← Menu</button></div><div class="duel-stage"><div class="fighter left" id="heroFighter">🦸</div><div class="versus">VS</div><div class="fighter right" id="enemyFighter">🦹</div></div><p>As animações representam o confronto. Enfrente adversários controlados pelo jogo nesta primeira versão. O modo PvP online real será conectado ao servidor multiplayer.</p><div class="panel"><div class="row"><div><h3>🥊 Zé Pancadinha</h3><div class="muted">Nível 1 • Poder 7</div></div><button onclick="fight('Zé Pancadinha',7,35)">Desafiar</button></div><div class="row"><div><h3>🧟 Doutor Meia-Noite</h3><div class="muted">Nível 3 • Poder 14</div></div><button onclick="fight('Doutor Meia-Noite',14,70)">Desafiar</button></div><div class="row"><div><h3>👽 Lorde Pastel</h3><div class="muted">Nível 5 • Poder 22</div></div><button onclick="fight('Lorde Pastel',22,120)">Desafiar</button></div></div></section>
+<section id="shop" class="view"><div class="screen-heading"><h2>🛍️ Brechó dos heróis</h2><button class="back-button" onclick="showTab(&quot;home&quot;)">← Menu</button></div><p>Adquira acessórios divertidos e fortaleça seu personagem. Uma atualização gratuita do catálogo por dia.</p>
+<div class="panel row"><div><b>🎲 Atualização grátis diária</b><div class="muted" id="refreshStatus">Disponível hoje</div></div><button class="secondary" id="refreshBtn" onclick="freeRefresh()">Atualizar loja grátis</button></div>
+<div class="shop-grid" id="shopCatalog">
+<div class="shop-card"><div class="shop-icon">🧢</div><b>Boné Turbo</b><span class="muted">+1 força • +1 defesa</span><button onclick="buy('Boné Turbo',35,1,1)">35 🪙 Comprar</button></div>
+<div class="shop-card"><div class="shop-icon">🕶️</div><b>Óculos Raio-X</b><span class="muted">+3 força</span><button onclick="buy('Óculos Raio-X',60,3,0)">60 🪙 Comprar</button></div>
+<div class="shop-card"><div class="shop-icon">🧣</div><b>Capa de Ventania</b><span class="muted">+3 defesa</span><button onclick="buy('Capa de Ventania',65,0,3)">65 🪙 Comprar</button></div>
+<div class="shop-card"><div class="shop-icon">🥾</div><b>Botas de Foguete</b><span class="muted">+4 força</span><button onclick="buy('Botas de Foguete',95,4,0)">95 🪙 Comprar</button></div>
+<div class="shop-card"><div class="shop-icon">🛡️</div><b>Escudo de Tampa</b><span class="muted">+5 defesa</span><button onclick="buy('Escudo de Tampa',110,0,5)">110 🪙 Comprar</button></div>
+<div class="shop-card"><div class="shop-icon">🧤</div><b>Luvas Cósmicas</b><span class="muted">+5 força</span><button onclick="buy('Luvas Cósmicas',130,5,0)">130 🪙 Comprar</button></div>
+</div><div id="inventory" class="panel"><b>Inventário</b><div class="muted" id="items">Nenhum equipamento comprado.</div></div></section>
+<section id="ranking" class="view">
+<div class="screen-heading"><h2>🏆 Lista de ranking — Top 50</h2><button class="back-button" onclick="showTab('home')">← Menu</button></div>
+<p>Classificação atualizada automaticamente conforme os níveis, XP e vitórias do seu herói. Esta versão offline usa adversários simulados; para competir com jogadores reais, o jogo precisará de servidor online.</p>
+<div class="panel"><div class="row"><b>🏅 Temporada atual</b><span class="tag" id="rankingUpdated">Atualizado agora</span></div><div id="rankingList" style="margin-top:12px"></div></div>
+</section>
+<section id="work" class="view"><div class="screen-heading"><h2>📋 Trabalho</h2><button class="back-button" onclick="showTab('home')">← Menu</button></div><div class="panel"><p>Inicie um turno e receba moedas conforme o tempo passa. O turno pode durar até 12 horas. Você pode fazer missões enquanto trabalha; os dois temporizadores avançam ao mesmo tempo. Você pode recolher o pagamento antes.</p><div class="work-choice"><label for="workHours">Duração:</label><select id="workHours"><option value="1">1 hora</option><option value="2">2 horas</option><option value="4">4 horas</option><option value="8">8 horas</option><option value="12" selected>12 horas (máximo)</option></select></div><button id="startWorkBtn" onclick="startWork()">▶ Iniciar trabalho</button><div id="workStatus" class="timer-panel">Nenhum turno em andamento.</div><button id="collectWorkBtn" class="secondary" onclick="collectWork()" disabled>💰 Recolher ganhos</button></div></section>
+<section id="training" class="view"><div class="screen-heading"><h2>🏋️ Treino</h2><button class="back-button" onclick="showTab('home')">← Menu</button></div><div class="panel"><p>O atributo melhora quando o tempo de treino terminar. Energéticos ativos reduzem esse tempo.</p><div class="item"><span>💪 Força +1</span><button onclick="startTraining('str')">Iniciar • 40 🪙</button></div><div class="item"><span>🛡️ Defesa +1</span><button onclick="startTraining('def')">Iniciar • 40 🪙</button></div><div class="item"><span>❤️ Vitalidade +10</span><button onclick="startTraining('health')">Iniciar • 40 🪙</button></div><div id="trainingStatus" class="timer-panel">Nenhum treino em andamento.</div></div></section>
+<section id="special" class="view"><div class="screen-heading"><h2>✨ Missões especiais</h2><button class="back-button" onclick="showTab('home')">← Menu</button></div><div class="panel"><p>Desafios especiais renováveis.</p><button onclick="specialMission()">Enfrentar desafio especial • 5 energia</button><div class="muted">Recompensa: 90 XP e 75 moedas ao vencer.</div></div></section>
+<section id="energy" class="view"><div class="screen-heading"><h2>⚡ Energético</h2><button class="back-button" onclick="showTab('home')">← Menu</button></div><div class="panel"><p>Compre energéticos para reduzir o tempo das missões e dos treinos.</p><div id="boostStatus" class="timer-panel">Nenhum energético ativo.</div><button onclick="openEnergyShop()">🛒 Comprar energético</button><button class="secondary" onclick="rest()">☕ Recuperar +3 de energia</button></div></section>
+<section id="chat" class="view">
+ <div class="screen-heading"><h2>💬 Chat entre jogadores</h2><button class="back-button" onclick="showTab('home')">← Menu</button></div>
+ <div class="panel chat-panel">
+  <div class="chat-notice">🌐 <b>Chat multiplayer</b><br><span>O jogo está em modo offline. Esta tela permite testar a interface e salvar mensagens neste aparelho. Para conversar em tempo real com outros jogadores, será necessário conectar um servidor online.</span></div>
+  <div class="chat-tabs">
+   <button id="globalChatTab" class="active" onclick="switchPlayerChat('global')">🌎 Chat geral</button>
+   <button id="teamChatTab" onclick="switchPlayerChat('team')">🛡️ Chat do time</button>
+  </div>
+  <div class="chat-layout">
+   <div class="chat-players">
+    <h3>👥 Jogadores</h3>
+    <div class="chat-player"><span>🦸</span><div><b>Você</b><small>Seu personagem • neste aparelho</small></div><i class="offline-dot"></i></div>
+    <div class="chat-offline">Nenhum outro jogador conectado no modo offline.</div>
+   </div>
+   <div class="chat-conversation">
+    <div class="chat-conversation-head"><b id="playerChatTitle">🌎 Conversa geral</b><small id="playerChatSubtitle">Mensagens locais de demonstração</small></div>
+    <div id="playerChatMessages" class="chat-messages"><div class="chat-empty">💬 Ainda não há mensagens. Envie a primeira!</div></div>
+    <div class="chat-compose">
+     <input id="playerChatInput" maxlength="240" placeholder="Digite sua mensagem..." onkeydown="if(event.key==='Enter')sendPlayerChat()">
+     <button onclick="sendPlayerChat()">Enviar ➤</button>
+    </div>
+    <small class="chat-footnote">Máximo de 240 caracteres por mensagem. As mensagens ficam salvas neste navegador.</small>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="team" class="view">
+<div class="screen-heading"><h2>🛡️ Criar seu time</h2><button class="back-button" onclick="showTab('home')">← Menu</button></div>
+<div id="teamCreatePanel" class="panel">
+ <h3>🏰 Monte sua própria equipe</h3>
+ <p>Crie um time por <b>500 moedas</b>, escolha um nome e personalize o emblema. Depois, gerencie a sala, os membros, as notas e a descrição.</p>
+ <div class="team-form">
+  <label>Nome do time</label><input id="newTeamName" maxlength="22" placeholder="Ex.: Guardiões do Ceará">
+  <label>Escolha o emblema</label><div class="emblem-grid" id="createEmblemGrid">
+   <button class="emblem-choice active" data-emblem="♠️" onclick="selectTeamEmblem('♠️',this)">♠️</button><button class="emblem-choice" data-emblem="🛡️" onclick="selectTeamEmblem('🛡️',this)">🛡️</button><button class="emblem-choice" data-emblem="🐉" onclick="selectTeamEmblem('🐉',this)">🐉</button><button class="emblem-choice" data-emblem="⚡" onclick="selectTeamEmblem('⚡',this)">⚡</button><button class="emblem-choice" data-emblem="🔥" onclick="selectTeamEmblem('🔥',this)">🔥</button><button class="emblem-choice" data-emblem="🦅" onclick="selectTeamEmblem('🦅',this)">🦅</button><button class="emblem-choice" data-emblem="🌟" onclick="selectTeamEmblem('🌟',this)">🌟</button><button class="emblem-choice" data-emblem="🐺" onclick="selectTeamEmblem('🐺',this)">🐺</button>
+  </div>
+  <div class="team-status"><span>🪙 Custo para criar</span><b>500 moedas</b><span>Seu saldo: <b id="teamCreateBalance">0</b></span></div>
+  <button class="primary" id="createTeamBtn" onclick="createTeam()">🏰 Criar meu time — 500 moedas</button>
+ </div>
+</div>
+<div id="teamRoomPanel" class="panel" style="display:none">
+ <div class="team-room">
+  <div class="team-info">
+   <div class="team-banner"><div class="team-crest" id="teamCrest">♠️</div><div><h2 id="teamRoomName">Meu time</h2><span class="tag">TIME DO JOGADOR</span></div></div>
+   <p id="teamRoomDescription">Uma equipe unida para proteger o Ceará!</p>
+   <div class="team-status"><span>👥 Membros</span><b id="teamMemberCount">1/8</b><span>🟢 1 online</span></div>
+   <div style="margin-top:12px"><b>Progresso do time</b><div class="progress-track"><i id="teamProgressBar" style="width:12%"></i></div><small id="teamProgressText">1 de 8 vagas ocupadas</small></div>
+   <div class="team-tabs"><button id="teamTabInfo" class="active" onclick="teamRoomTab('info')">Informação</button><button id="teamTabMembers" onclick="teamRoomTab('members')">Membros</button></div>
+   <div id="teamInfoContent"><p>⭐ Líder: <b id="teamLeaderName">Você</b></p><p>🏅 Reputação: <b id="teamReputation">0</b></p><p>🔎 Procurando membros</p><button onclick="addTeamMember()">➕ Recrutar personagem</button><button class="secondary" onclick="editTeam()">✏️ Editar time</button></div>
+   <div id="teamMembersContent" style="display:none"><div id="teamMembersList"></div><button onclick="addTeamMember()">➕ Recrutar personagem</button></div>
+  </div>
+  <div class="team-room-scene">
+   <div class="team-status"><b id="sceneTeamTitle">♠️ Meu time</b><span>📍 Sala do time</span></div>
+   <div class="team-table" id="teamTable"><div class="team-member-avatar">🦸<small>Você</small></div></div>
+   <div><div class="team-tabs"><button id="teamTabChat" onclick="teamRoomTab('chat')">Chat</button><button id="teamTabNotes" class="active" onclick="teamRoomTab('notes')">Notas</button><button id="teamTabDescription" onclick="teamRoomTab('description')">Descrição</button></div><div id="teamRoomContent" class="team-status">Bem-vindo à sala do seu time!</div></div>
+  </div>
+ </div>
+</div>
+</section>
+
+</main><footer>HERO LEGENDS RPG • Campanha Ceará: 8 cidades e 24 missões • Progresso salvo neste navegador</footer>
+<div class="energy-modal" id="energyModal" onclick="if(event.target===this)closeEnergyShop()"><div class="energy-window"><div class="energy-head"><span>Comprar energético</span><button class="energy-close" onclick="closeEnergyShop()">✕</button></div><div class="energy-content"><div class="energy-subtitle">Energético para missão e treino</div><div class="energy-offer"><div class="energy-can">🥫</div><div><div class="energy-discount">-10%</div><div class="energy-duration">por 2 dias.</div><button class="energy-buy" onclick="buyBoost('red')">Comprar　🪙 5</button></div></div><div class="energy-offer"><div class="energy-can">🧊</div><div><div class="energy-discount">-25%</div><div class="energy-duration">por 4 dias.</div><button class="energy-buy" onclick="buyBoost('blue')">Comprar　🪙 50</button></div></div><div class="energy-offer" style="border:0"><div class="energy-can">🥤</div><div><div class="energy-discount">-50%</div><div class="energy-duration">por 7 dias.</div><button class="energy-buy" onclick="buyBoost('pink')">Comprar　💎 10</button></div></div></div></div></div><script>
+let g={coins:120,gems:5,energy:100,lastEnergyAt:Date.now(),xp:0,level:1,str:5,def:3,health:100,skillPoints:0,completedMissions:[],wins:0,items:[],daily:false,lastShopRefresh:'',activeBoost:null,activeTask:null,workShift:null,equipment:{},gearOwned:[],playerChat:{global:[],team:[]}};
+const $=id=>document.getElementById(id);
+const campaign=[
+{name:'Juazeiro do Norte',emoji:'⛪',region:'Terra do Padre Cícero',missions:[['O chamado do Cariri','Ajude moradores a proteger a praça central.','🛡️',2,35,25],['Sombras no Horto','Investigue criaturas perto da colina do Horto.','🌙',3,45,35],['Ameaça no teleférico','Impeça um vilão de sabotar o teleférico.','🚠',4,60,45]]},
+{name:'Crato',emoji:'🌳',region:'Chapada do Araripe',missions:[['Segredos da floresta','Encontre equipamentos perdidos na mata.','🌿',3,45,35],['Fóssil roubado','Recupere um fóssil levado por saqueadores.','🦴',4,60,45],['Defesa do Geopark','Derrote o guardião mecânico do Araripe.','🦖',5,75,55]]},
+{name:'Barbalha',emoji:'🎋',region:'Terra dos verdes canaviais',missions:[['Tradição ameaçada','Proteja os preparativos de uma festa popular.','🎉',4,55,40],['O mistério da mata','Siga pistas de uma energia desconhecida.','🌲',5,70,50],['Guardião da estação','Enfrente o robô que bloqueou a cidade.','🤖',6,85,65]]},
+{name:'Sobral',emoji:'🌞',region:'Cidade do conhecimento',missions:[['Pane no observatório','Conserte os sistemas antes do apagão.','🔭',4,60,45],['Corrida contra o caos','Persiga drones descontrolados pelo centro.','🚁',6,80,60],['O núcleo de Sobral','Desative o reator que ameaça a cidade.','⚡',7,100,75]]},
+{name:'Quixadá',emoji:'🪨',region:'Terra dos monólitos',missions:[['Ecos da pedra','Investigue sinais entre os monólitos.','🗿',5,70,50],['Resgate no açude','Salve exploradores presos numa estrutura.','🚤',6,90,65],['O colosso de pedra','Derrote o gigante que despertou no sertão.','🪨',8,115,85]]},
+{name:'Iguatu',emoji:'🌵',region:'Coração do Centro-Sul',missions:[['Alerta no sertão','Ajude a cidade durante uma onda de calor.','☀️',6,85,65],['Comboio desaparecido','Encontre suprimentos interceptados.','🚚',7,105,80],['Tempestade elétrica','Enfrente a máquina que controla os raios.','🌩️',9,130,100]]},
+{name:'Fortaleza',emoji:'🏙️',region:'Capital do Ceará',missions:[['Perigo na orla','Proteja a Beira-Mar de invasores.','🌊',7,110,85],['Invasão no centro','Defenda os sistemas da capital.','🦹',9,140,105],['O cerco da metrópole','Derrote o comandante antes do ataque final.','🚨',11,170,130]]},
+{name:'Última Fortaleza',emoji:'🏰',region:'A batalha decisiva',missions:[['Portões do impossível','Abra caminho pela defesa externa.','🚪',10,150,120],['Coração das trevas','Desative o núcleo que alimenta o exército inimigo.','💠',12,190,150],['O último confronto','Enfrente o chefe supremo e salve o Ceará.','👑',15,250,250]]}
+];
+const heroTitles=["Herói Novato", "Aprendiz da Justiça", "Defensor Iniciante", "Patrulheiro Urbano", "Guardião da Cidade", "Protetor da Vizinhança", "Combatente do Bem", "Herói Promissor", "Sentinela Júnior", "Caçador de Vilões", "Defensor Destemido", "Protetor Valente", "Herói Experiente", "Patrulheiro Noturno", "Guardião Corajoso", "Combatente Heroico", "Sentinela da Justiça", "Protetor Incansável", "Herói de Elite", "Campeão da Cidade"];
+function getHeroTitle(level){return heroTitles[(Math.max(1,Math.floor(level))-1)%heroTitles.length];}
+function addXP(amount){
+ const oldLevel=g.level||1;
+ g.xp=(g.xp||0)+Math.max(0,Number(amount)||0);
+ while(g.xp>=100){g.xp-=100;g.level=(g.level||1)+1;g.skillPoints=(g.skillPoints||0)+3;}
+ if(g.level>oldLevel){
+  for(let level=oldLevel+1;level<=g.level;level++){
+   log('🎉 Nível '+level+' alcançado! Novo título: '+getHeroTitle(level)+'. +3 pontos de habilidade.');
+  }
+ }
+ update();
+}
+function completedCount(){return (g.completedMissions||[]).length}
+function renderMissions(){const host=$('cityMissionList');if(!host)return;let unlocked=0;for(let i=0;i<campaign.length;i++){if(i===0||campaign[i-1].missions.every((m,j)=>g.completedMissions.includes(i-1+'-'+j)))unlocked=i;else break;}host.innerHTML=campaign.map((city,i)=>{const open=i<=unlocked,done=city.missions.filter((m,j)=>g.completedMissions.includes(i+'-'+j)).length;return `<div class="city-card ${open?'':'locked'}"><div class="city-head"><div><span class="tag">${open?'DESBLOQUEADA':'🔒 BLOQUEADA'}</span><h3 style="margin:8px 0">${city.emoji} ${city.name}</h3><div class="muted">${city.region}</div></div><b>${done}/3 missões</b></div>${city.missions.map((m,j)=>{const key=i+'-'+j,finished=g.completedMissions.includes(key),available=open&&(j===0||g.completedMissions.includes(i+'-'+(j-1)));return `<div class="mission-row"><div class="emoji">${m[2]}</div><div><b>${j+1}. ${m[0]}</b><p>${m[1]}</p><div class="muted">⚡ ${m[3]} energia • ⭐ ${m[4]} XP • 🪙 ${m[5]}</div></div><button ${!available||g.energy<m[3]?'disabled':''} onclick="startMission(${i},${j})">${finished?'↻ Repetir missão':available?'Jogar':'Bloqueada'}</button></div>`}).join('')}</div>`}).join('');$('campaignProgress').textContent=completedCount()+'/24 missões';$('campaignBar').style.width=(completedCount()/24*100)+'%';$('campaignHint').textContent=completedCount()===24?'🏆 Ceará salvo! Você concluiu a campanha.':'Próximo destino: '+campaign[unlocked].name+'.';$('skillPoints').textContent=g.skillPoints+' pontos';$('skillStrength').textContent=g.str;$('skillDefense').textContent=g.def;$('skillHealth').textContent=g.health||100;}
+function completeMission(ci,mi){startMission(ci,mi);}
+function startMission(ci,mi){
+ const m=campaign[ci].missions[mi],key=ci+'-'+mi;
+ if(g.activeTask)return log('⏳ Você já tem uma missão ou treino em andamento.');
+ if(g.energy<m[3])return log('⚡ Energia insuficiente.');
+ const open=ci===0||campaign[ci-1].missions.every((x,j)=>g.completedMissions.includes((ci-1)+'-'+j));
+ const available=open&&(mi===0||g.completedMissions.includes(ci+'-'+(mi-1)));
+ if(!available)return log('🔒 Conclua a missão anterior.');
+ spendEnergy(m[3]);const base=5*60000,duration=applyBoost(base),now=Date.now();
+ g.activeTask={type:'mission',ci,mi,startedAt:now,endsAt:now+duration,baseDuration:base};
+ log('🗺️ Missão iniciada: '+m[0]+'.');update();renderMissions();renderActivityTimers();
+}
+function finishMissionTask(){
+ const t=g.activeTask;if(!t||t.type!=='mission')return;
+ const m=campaign[t.ci].missions[t.mi],key=t.ci+'-'+t.mi;
+ if(Math.random()<Math.max(.48,.9-t.ci*.035-t.mi*.025)){
+  if(!g.completedMissions.includes(key))g.completedMissions.push(key);
+  addXP(m[4]);g.coins+=m[5];log('✅ '+m[0]+' concluída! +'+m[4]+' XP e +'+m[5]+' moedas.');
+  if(t.mi===2)log('🗺️ Cidade concluída: '+campaign[t.ci].name+'.');
+  if(t.ci===7&&t.mi===2)log('👑 VITÓRIA FINAL! Ceará salvo!');
+ }else{addXP(Math.floor(m[4]*.25));log('💥 Missão não concluída. Tente novamente.');}
+ g.activeTask=null;update();renderMissions();renderActivityTimers();
+}
+function spendSkill(stat){if(g.skillPoints<1){log('Você não possui pontos de habilidade disponíveis.');return;}g.skillPoints--;if(stat==='str')g.str++;else if(stat==='def')g.def++;else g.health=(g.health||100)+10;log('⭐ Habilidade aprimorada!');update();renderMissions();}
+
+function log(t){const target=$('log');if(target){let d=document.createElement('div');d.textContent=t;target.prepend(d)}}
+function energyCountdown(){if(g.energy>=100)return 'energia cheia';const r=Math.max(0,180000-(Date.now()-(g.lastEnergyAt||Date.now())));return String(Math.floor(r/60000)).padStart(2,'0')+':'+String(Math.floor(r%60000/1000)).padStart(2,'0');}
+function regenEnergy(){const now=Date.now();if(g.energy<100){const e=now-(g.lastEnergyAt||now),n=Math.floor(e/180000);if(n>0){g.energy=Math.min(100,g.energy+n);g.lastEnergyAt=(g.lastEnergyAt||now)+n*180000;}}else g.lastEnergyAt=now;}
+function spendEnergy(n){regenEnergy();g.energy-=n;if(g.energy<100)g.lastEnergyAt=Date.now();}
+function applyBoost(ms){if(!g.activeBoost||g.activeBoost.endsAt<=Date.now()){g.activeBoost=null;return ms;}return Math.max(1000,Math.floor(ms*(1-g.activeBoost.reduction)));}
+function formatRemaining(ms){ms=Math.max(0,ms);const h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);return h?`${h}h ${m}m ${s}s`:`${m}m ${s}s`;}
+function openEnergyShop(){$('energyModal').classList.add('open');}
+function closeEnergyShop(){$('energyModal').classList.remove('open');}
+function buyBoost(kind){
+ const o={red:{reduction:.10,days:2,cost:5,currency:'coins',label:'Vermelho'},blue:{reduction:.25,days:4,cost:50,currency:'coins',label:'Azul'},pink:{reduction:.50,days:7,cost:10,currency:'gems',label:'Rosa'}}[kind];
+ if(g[o.currency]<o.cost)return log('Saldo insuficiente para esse energético.');
+ g[o.currency]-=o.cost;const now=Date.now(),old=g.activeBoost&&g.activeBoost.endsAt>now?g.activeBoost:null;
+ g.activeBoost={reduction:Math.max(o.reduction,old?.reduction||0),endsAt:Math.max(now,old?.endsAt||0)+o.days*86400000,label:o.label};
+ closeEnergyShop();log('⚡ Energético ativado: -'+Math.round(g.activeBoost.reduction*100)+'% no tempo de missões e treinos.');update();renderActivityTimers();
+}
+function startTraining(stat){
+ if(g.activeTask||g.workShift)return log('Termine sua atividade atual primeiro.');
+ if(g.coins<40)return log('Moedas insuficientes para treinar.');
+ g.coins-=40;const base=10*60000,now=Date.now();g.activeTask={type:'training',stat,startedAt:now,endsAt:now+applyBoost(base),baseDuration:base};
+ log('🏋️ Treino iniciado. O atributo será melhorado ao terminar.');update();renderActivityTimers();
+}
+function finishTraining(){const t=g.activeTask;if(!t||t.type!=='training')return;if(t.stat==='str')g.str++;else if(t.stat==='def')g.def++;else g.health=(g.health||100)+10;g.activeTask=null;log('🏅 Treino concluído! Atributo melhorado.');update();renderActivityTimers();}
+function startWork(){
+ if(g.workShift)return log('Você já tem um turno de trabalho em andamento.');
+ const hours=Math.min(12,Math.max(1,Number($('workHours').value)||12)),now=Date.now();
+ g.workShift={startedAt:now,endsAt:now+hours*3600000,rate:20};log('📋 Trabalho iniciado! Você ganha 20 moedas por hora, até 12 horas.');update();renderActivityTimers();
+}
+function collectWork(){
+ const w=g.workShift;if(!w)return;const elapsed=Math.min(Date.now()-w.startedAt,w.endsAt-w.startedAt),earned=Math.floor(elapsed/3600000*w.rate);
+ if(earned<1)return log('O pagamento começa após completar a primeira hora.');
+ g.coins+=earned;g.workShift=null;log('💰 Trabalho encerrado. Você recebeu '+earned+' moedas.');update();renderActivityTimers();
+}
+function renderActivityTimers(){
+ const now=Date.now(),t=g.activeTask,ms=t?Math.max(0,t.endsAt-now):0;
+ const mission=$('missionTaskStatus');if(mission)mission.innerHTML=t&&t.type==='mission'?`Missão: ${campaign[t.ci].missions[t.mi][0]}<div class="activity-status">${formatRemaining(ms)}</div><div class="timer-track"><i style="width:${Math.min(100,(1-ms/(t.endsAt-t.startedAt))*100)}%"></i></div>`:'Nenhuma missão em andamento.';
+ const training=$('trainingStatus');if(training)training.innerHTML=t&&t.type==='training'?`Treino: ${t.stat==='str'?'Força':t.stat==='def'?'Defesa':'Vitalidade'}<div class="activity-status">${formatRemaining(ms)}</div><div class="timer-track"><i style="width:${Math.min(100,(1-ms/(t.endsAt-t.startedAt))*100)}%"></i></div>`:'Nenhum treino em andamento.';
+ const ws=$('workStatus'),collect=$('collectWorkBtn'),start=$('startWorkBtn');
+ if(ws){const w=g.workShift;if(w){const elapsed=Math.min(now-w.startedAt,w.endsAt-w.startedAt),earned=Math.floor(elapsed/3600000*w.rate);ws.innerHTML=`Turno em andamento • ${formatRemaining(w.endsAt-now)} restantes<div class="activity-status">Ganhos acumulados: ${earned} 🪙</div><div class="timer-track"><i style="width:${elapsed/(w.endsAt-w.startedAt)*100}%"></i></div>`;if(collect)collect.disabled=earned<1;if(start)start.disabled=true;}else{ws.textContent='Nenhum turno em andamento.';if(collect)collect.disabled=true;if(start)start.disabled=false;}}
+ const boost=$('boostStatus');if(boost)boost.innerHTML=g.activeBoost&&g.activeBoost.endsAt>now?`Energético ${g.activeBoost.label}: -${Math.round(g.activeBoost.reduction*100)}% • termina em ${formatRemaining(g.activeBoost.endsAt-now)}`:'Nenhum energético ativo.';
+}
+
+const gearCatalog=[
+ {name:'Boné Turbo',icon:'🧢',slot:'head',slotName:'Cabeça',price:35,str:1,def:1},
+ {name:'Óculos Raio-X',icon:'🕶️',slot:'face',slotName:'Rosto',price:60,str:3,def:0},
+ {name:'Capa de Ventania',icon:'🧣',slot:'back',slotName:'Costas',price:65,str:0,def:3},
+ {name:'Botas de Foguete',icon:'🥾',slot:'feet',slotName:'Pés',price:95,str:4,def:0},
+ {name:'Escudo de Tampa',icon:'🛡️',slot:'hands',slotName:'Mãos',price:110,str:0,def:5},
+ {name:'Luvas Cósmicas',icon:'🧤',slot:'hands',slotName:'Mãos',price:130,str:5,def:0},
+ {name:'Meias Elásticas',icon:'🧦',slot:'legs',slotName:'Pernas',price:25,str:1,def:0},
+ {name:'Frigideira Heroica',icon:'🍳',slot:'hands',slotName:'Mãos',price:80,str:4,def:1},
+ {name:'Cartola Misteriosa',icon:'🎩',slot:'head',slotName:'Cabeça',price:90,str:2,def:2},
+ {name:'Amuleto do Cariri',icon:'📿',slot:'accessory',slotName:'Acessório',price:150,str:2,def:4}
+];
+function getGear(name){return gearCatalog.find(x=>x.name===name)||{name,icon:'✨',slot:'accessory',slotName:'Acessório',str:0,def:0};}
+function buy(name,price,str,def){
+ const item=getGear(name);
+ if(g.coins<price)return log('🪙 Moedas insuficientes para comprar '+name+'.');
+ if((g.gearOwned||[]).includes(name))return log('Você já possui '+name+'.');
+ g.coins-=price;g.gearOwned.push(name);g.items=g.gearOwned.slice();
+ log('🛍️ '+name+' adicionado ao inventário. Equipe-o no perfil do herói.');
+ update();renderHeroGear();
+}
+function equipGear(name){
+ const item=getGear(name);
+ if(!(g.gearOwned||[]).includes(name))return log('Esse equipamento não está no seu inventário.');
+ g.equipment[item.slot]=name;
+ log('✨ '+name+' equipado no espaço '+item.slotName+'.');
+ update();renderHeroGear();
+}
+function unequipGear(slot){
+ delete g.equipment[slot];update();renderHeroGear();log('Equipamento removido.');
+}
+function renderHeroGear(){
+ const slots={head:['gearHead','🧢'],body:['gearBody','🦺'],back:['gearBack','🧣'],hands:['gearHands','🧤'],face:['gearFace','🕶️'],legs:['gearLegs','👖'],feet:['gearFeet','🥾'],accessory:['gearAccessory','✨']};
+ Object.entries(slots).forEach(([slot,[id,placeholder]])=>{
+  const name=g.equipment&&g.equipment[slot],item=name?getGear(name):null;
+  const icon=$(id+'Icon'),label=$(id+'Name');
+  if(icon)icon.textContent=item?item.icon:placeholder;
+  if(label)label.textContent=item?item.name:'Vazio';
+ });
+ const host=$('heroGearInventory');
+ if(host){
+  const owned=g.gearOwned||g.items||[];
+  host.innerHTML=owned.length?owned.map(name=>{
+   const item=getGear(name),isEquipped=g.equipment&&g.equipment[item.slot]===name;
+   return `<div class="gear-card"><div style="font-size:28px">${item.icon}</div><b>${item.name}</b><div class="muted">${item.slotName} • +${item.str} força • +${item.def} defesa</div>${isEquipped?'<span class="tag">EQUIPADO</span>':`<button onclick="equipGear('${item.name.replace(/'/g,"\\'")}')">Equipar</button>`}</div>`;
+  }).join(''):'<div class="muted">Nenhum equipamento comprado ainda. Visite o Brechó para adquirir roupas e acessórios.</div>';
+ }
+ const equipped=Object.values(g.equipment||{}).map(getGear);
+ const avatar=$('avatar');if(avatar)avatar.textContent=equipped.length?'🦸':'🦸';
+}
+function editHeroName(){const current=g.name||$('displayName')?.textContent||'Capitão Café';const n=prompt('Nome do seu herói:',current);if(n===null)return;g.name=n.trim().slice(0,18)||'Herói Sem Nome';if($('heroName'))$('heroName').value=g.name;update();}
+function getHeroScore(){return (g.level||1)*1000+(g.xp||0)+(g.wins||0)*150+(g.str||0)*10+(g.def||0)*10;}
+const rankingRivals=[
+ ['Turbo Trovão','⚡',2450],['Lady Faísca','🌟',2120],['Rei do Pijama','👑',1890],['Falcão Azul','🦅',1760],['Sombra Veloz','🌙',1680],
+ ['Mestre do Cariri','🛡️',1550],['Dama de Cristal','💎',1490],['Raio do Sertão','⚡',1430],['Guardião Solar','☀️',1380],['Lobo de Aço','🐺',1320],
+ ['Capitã Aurora','🌅',1270],['Ninja Nebuloso','🥷',1220],['Trovão Roxo','🔮',1170],['Fênix Dourada','🔥',1120],['Arqueiro Lunar','🏹',1070],
+ ['Pantera Negra','🐈‍⬛',1020],['Cometa Verde','☄️',980],['Sentinela X','🤖',940],['Vento Norte','🌬️',900],['Escudo Supremo','🛡️',870],
+ ['Míssil Rosa','🚀',840],['Cavaleiro Neon','✨',810],['Estrela do Mar','⭐',780],['Dragão Urbano','🐉',750],['Heroína Coral','🪸',720],
+ ['Fantasma Branco','👻',690],['Tubarão Azul','🦈',660],['Mago do Tempo','⏳',630],['Gavião Dourado','🦅',600],['Bússola Viva','🧭',570],
+ ['Vigia da Serra','🏔️',540],['Brisa Forte','🌪️',510],['Coração Valente','❤️',480],['Robô Guardião','🤖',450],['Mestre Relâmpago','⚡',420],
+ ['Flor de Aço','🌺',390],['Cobra Veloz','🐍',360],['Tigre Solar','🐯',330],['Raio Prateado','🌠',300],['Defensor Azul','🔷',270],
+ ['Luz do Horto','🌿',240],['Fera Gentil','🦁',210],['Mini Titã','🗿',180],['Vórtice','🌀',150],['Pingo Heroico','💧',120],
+ ['Nuvem Ninja','☁️',100],['Chama Viva','🔥',80],['Pedra Forte','🪨',60],['Eco Veloz','📣',40]
+];
+function renderRanking(){
+ const host=$('rankingList');if(!host)return;
+ const player={name:g.name||'Capitão Café',icon:'🦸',score:getHeroScore(),level:g.level||1,me:true};
+ const all=[...rankingRivals.map(r=>({name:r[0],icon:r[1],score:r[2],level:Math.max(1,Math.floor(r[2]/1000))})),player]
+  .sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).slice(0,50);
+ const position=all.findIndex(x=>x.me)+1;
+ host.innerHTML=all.map((x,i)=>`<div class="rank-row ${x.me?'me':''}"><div class="rank-avatar">${i===0?'🥇':i===1?'🥈':i===2?'🥉':x.icon}</div><div class="rank-detail"><b>${i+1}. ${x.name}${x.me?' — VOCÊ':''}</b><small>Nível ${x.level}${x.me?' • '+getHeroTitle(x.level):''}</small></div><div class="rank-points">${x.score.toLocaleString('pt-BR')} pts</div></div>`).join('');
+ $('rankingUpdated').textContent='Atualizado agora • sua posição: '+(position||'fora do Top 50');
+}
+
+
+let selectedTeamEmblem='♠️';
+const teamEmblems=['♠️','🛡️','🐉','⚡','🔥','🦅','🌟','🐺'];
+const teamRecruitPool=[['Guardião do Cariri','🛡️'],['Falcão de Sobral','🦅'],['Luz de Fortaleza','🌟'],['Sombra do Sertão','🌙'],['Raio de Quixadá','⚡'],['Fênix do Araripe','🔥'],['Lobo de Baturité','🐺']];
+function selectTeamEmblem(emblem,btn){selectedTeamEmblem=emblem;document.querySelectorAll('#createEmblemGrid .emblem-choice').forEach(x=>x.classList.toggle('active',x===btn));}
+function renderTeam(){
+ const exists=!!g.team;
+ $('teamCreatePanel').style.display=exists?'none':'block';$('teamRoomPanel').style.display=exists?'block':'none';
+ $('teamCreateBalance').textContent=(g.coins||0).toLocaleString('pt-BR');
+ $('createTeamBtn').disabled=g.coins<500;
+ if(!exists)return;
+ const t=g.team;
+ $('teamCrest').textContent=t.emblem||'♠️';$('teamRoomName').textContent=t.name;$('sceneTeamTitle').textContent=(t.emblem||'♠️')+' '+t.name;
+ $('teamRoomDescription').textContent=t.description||'Uma equipe unida para proteger o Ceará!';
+ $('teamLeaderName').textContent=g.name||'Você';$('teamMemberCount').textContent=(1+(t.members||[]).length)+'/8';
+ $('teamProgressText').textContent=(1+(t.members||[]).length)+' de 8 vagas ocupadas';$('teamProgressBar').style.width=((1+(t.members||[]).length)/8*100)+'%';
+ $('teamReputation').textContent=(t.reputation||0).toLocaleString('pt-BR');
+ const members=[{name:g.name||'Você',icon:'🦸',role:'Líder • Você',online:true},...(t.members||[])];
+ $('teamMembersList').innerHTML=members.map(m=>`<div class="team-member-row"><span class="member-icon">${m.icon}</span><div><b>${m.name}</b><small>${m.role||'Membro'} • ${m.online?'Online':'Offline'}</small></div></div>`).join('');
+ $('teamTable').innerHTML=members.slice(0,5).map(m=>`<div class="team-member-avatar">${m.icon}<small>${m.name.split(' ')[0]}</small></div>`).join('');
+ $('teamCreateBalance').textContent=g.coins;
+}
+function createTeam(){
+ const name=($('newTeamName').value||'').trim().slice(0,22);
+ if(!name)return log('Digite um nome para o seu time.');
+ if(g.team)return log('Você já criou um time.');
+ if(g.coins<500)return log('Você precisa de 500 moedas para criar seu time. Complete missões para juntar moedas.');
+ g.coins-=500;g.team={name,emblem:selectedTeamEmblem,description:'Uma equipe unida para proteger o Ceará!',members:[],reputation:0,notes:'Definir estratégias e ajudar os membros nas missões.',chat:[]};
+ log('🏰 Time '+name+' criado! Emblema '+selectedTeamEmblem+'.');renderTeam();update();
+}
+function addTeamMember(){
+ if(!g.team)return;
+ if(g.team.members.length>=7)return log('Seu time já está completo: limite de 8 membros.');
+ const available=teamRecruitPool.filter(x=>!g.team.members.some(m=>m.name===x[0]));
+ if(!available.length)return log('Todos os personagens disponíveis já foram recrutados.');
+ const pick=available[0];g.team.members.push({name:pick[0],icon:pick[1],role:'Membro',online:false});
+ g.team.reputation=(g.team.reputation||0)+25;
+ log('👥 '+pick[0]+' entrou no seu time!');renderTeam();update();
+}
+function teamRoomTab(tab){
+ ['info','members','chat','notes','description'].forEach(k=>{const el=$('teamTab'+k[0].toUpperCase()+k.slice(1));if(el)el.classList.toggle('active',k===tab);});
+ $('teamInfoContent').style.display=tab==='info'?'block':'none';$('teamMembersContent').style.display=tab==='members'?'block':'none';
+ let content=$('teamRoomContent');
+ if(tab==='chat')content.innerHTML='<div><b>💬 Chat do time</b><p>Chat local de demonstração; mensagens ficam salvas neste aparelho.</p><input id="teamChatInput" placeholder="Escreva uma mensagem..." style="width:100%;padding:10px;border-radius:8px"><button onclick="sendTeamChat()">Enviar</button><div id="teamChatLog"></div></div>';
+ if(tab==='notes')content.innerHTML=`<div style="width:100%"><b>📝 Notas do time</b><textarea id="teamNotesInput" style="width:100%;min-height:85px;background:#211b42;color:white;border-radius:8px;padding:9px">${escapeTeamText(g.team.notes||'')}</textarea><button onclick="saveTeamNotes()">Salvar notas</button></div>`;
+ if(tab==='description')content.innerHTML=`<div style="width:100%"><b>📜 Descrição do time</b><textarea id="teamDescriptionInput" style="width:100%;min-height:85px;background:#211b42;color:white;border-radius:8px;padding:9px">${escapeTeamText(g.team.description||'')}</textarea><button onclick="saveTeamDescription()">Salvar descrição</button></div>`;
+ if(tab==='info')content.textContent='Sala do time: '+g.team.name;
+ if(tab==='chat')renderTeamChat();
+}
+function escapeTeamText(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function sendTeamChat(){const input=$('teamChatInput'),msg=input&&input.value.trim();if(!msg)return;g.team.chat=g.team.chat||[];g.team.chat.push({name:g.name||'Você',message:msg});input.value='';renderTeamChat();update();}
+function renderTeamChat(){const host=$('teamChatLog');if(host)host.innerHTML=(g.team.chat||[]).slice(-20).map(m=>`<p><b>${escapeTeamText(m.name)}:</b> ${escapeTeamText(m.message)}</p>`).join('')||'<small>Nenhuma mensagem ainda.</small>';}
+function saveTeamNotes(){g.team.notes=$('teamNotesInput').value;log('📝 Notas do time salvas.');update();}
+function saveTeamDescription(){g.team.description=$('teamDescriptionInput').value;renderTeam();teamRoomTab('description');log('📜 Descrição do time atualizada.');update();}
+function editTeam(){const name=prompt('Novo nome do time:',g.team.name);if(name===null)return;if(name.trim())g.team.name=name.trim().slice(0,22);const desc=prompt('Descrição do time:',g.team.description||'');if(desc!==null)g.team.description=desc.slice(0,180);const emblem=prompt('Emblema: ♠️ 🛡️ 🐉 ⚡ 🔥 🦅 🌟 🐺',g.team.emblem);if(emblem!==null&&emblem.trim())g.team.emblem=emblem.trim().slice(0,4);renderTeam();update();}
+
+
+let activePlayerChat='global';
+function switchPlayerChat(room){
+ activePlayerChat=room;
+ $('globalChatTab').classList.toggle('active',room==='global');
+ $('teamChatTab').classList.toggle('active',room==='team');
+ $('playerChatTitle').textContent=room==='global'?'🌎 Conversa geral':'🛡️ Conversa do time';
+ $('playerChatSubtitle').textContent=room==='global'?'Mensagens locais de demonstração':'Mensagens locais da equipe';
+ renderPlayerChat();
+}
+function renderPlayerChat(){
+ const host=$('playerChatMessages');if(!host)return;
+ const msgs=((g.playerChat||{})[activePlayerChat]||[]);
+ host.innerHTML=msgs.length?msgs.slice(-100).map(m=>`<div class="chat-bubble ${m.mine?'mine':''}"><small>${escapeTeamText(m.name||'Jogador')} • ${escapeTeamText(m.time||'')}</small>${escapeTeamText(m.message)}</div>`).join(''):'<div class="chat-empty">💬 Ainda não há mensagens. Envie a primeira!</div>';
+ host.scrollTop=host.scrollHeight;
+}
+function sendPlayerChat(){
+ const input=$('playerChatInput');if(!input)return;
+ const message=input.value.trim();if(!message)return;
+ if(!g.playerChat)g.playerChat={global:[],team:[]};
+ if(!g.playerChat[activePlayerChat])g.playerChat[activePlayerChat]=[];
+ g.playerChat[activePlayerChat].push({name:g.name||'Você',message,time:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),mine:true});
+ input.value='';renderPlayerChat();update();
+}
+
+function update(){regenEnergy();if($('refreshStatus')){const today=new Date().toLocaleDateString('en-CA');const used=g.lastShopRefresh===today;$('refreshStatus').textContent=used?'Atualização utilizada hoje':'Disponível hoje';$('refreshBtn').disabled=used;} $('coins').textContent=g.coins;$('gems').textContent=g.gems;$('energyValue').textContent=g.energy+'/100';$('energyTimer').textContent='Próxima energia em '+energyCountdown();$('levelLabel').textContent='Nível '+g.level;if($('heroTitle'))$('heroTitle').textContent=getHeroTitle(g.level);$('xpLabel').textContent=g.xp;$('xpBar').style.width=(g.xp/100*100)+'%';$('strength').textContent=g.str;$('defense').textContent=g.def;$('totalxp').textContent=g.xp+(g.level-1)*100;$('wins').textContent=g.wins;$('statsText').textContent=`Força ${g.str} • Defesa ${g.def} • Energia ${g.energy}`;if($('displayName'))$('displayName').textContent=g.name||($('heroName')?.value||'Capitão Café');if($('stageHeroName'))$('stageHeroName').textContent=g.name||'Capitão Café';if($('stageHeroTitle'))$('stageHeroTitle').textContent=getHeroTitle(g.level);if($('levelNextText'))$('levelNextText').textContent=(100-g.xp)+' XP para o próximo nível';$('rankName')&&($('rankName').textContent=g.name||'Capitão Café');$('rankScore')&&($('rankScore').textContent=getHeroScore()+' pts');$('items')&&($('items').textContent=(g.gearOwned||g.items||[]).join(', ')||'Nenhum equipamento comprado.');if($('skillPoints'))$('skillPoints').textContent=g.skillPoints+' pontos';if($('skillStrength'))$('skillStrength').textContent=g.str;if($('skillDefense'))$('skillDefense').textContent=g.def;if($('skillHealth'))$('skillHealth').textContent=g.health||100;renderHeroGear();renderRanking();renderTeam();localStorage.setItem('hlrpg',JSON.stringify(g));if($('cityMissionList'))renderMissions();renderActivityTimers();}
+function freeRefresh(){const today=new Date().toLocaleDateString('en-CA');if(g.lastShopRefresh===today){log('A atualização grátis de hoje já foi utilizada. Volte amanhã!');return;}g.lastShopRefresh=today;const catalog=$('shopCatalog');const options=[['🧢','Boné Turbo',35,1,1],['🕶️','Óculos Raio-X',60,3,0],['🧣','Capa de Ventania',65,0,3],['🥾','Botas de Foguete',95,4,0],['🛡️','Escudo de Tampa',110,0,5],['🧤','Luvas Cósmicas',130,5,0],['🧦','Meias Elásticas',25,1,0],['🍳','Frigideira Heroica',80,4,1],['🎩','Cartola Misteriosa',100,2,3]];const chosen=[...options].sort(()=>Math.random()-.5).slice(0,6);catalog.innerHTML=chosen.map(a=>`<div class="shop-card"><div class="shop-icon">${a[0]}</div><b>${a[1]}</b><span class="muted">+${a[3]} força • +${a[4]} defesa</span><button onclick="buy('${a[1]}',${a[2]},${a[3]},${a[4]})">${a[2]} 🪙 Comprar</button></div>`).join('');$('refreshStatus').textContent='Atualização utilizada hoje';$('refreshBtn').disabled=true;update();log('✨ Loja atualizada gratuitamente! Novos acessórios chegaram.');}
+function claimDaily(){if(g.daily)return log('Você já resgatou a recompensa de hoje.');g.daily=true;g.coins+=50;g.energy=100;g.lastEnergyAt=Date.now();log('🎁 Recompensa diária: +50 moedas e energia restaurada!');update()}
+function saveName(){let n=$('heroName').value.trim().slice(0,18)||'Herói Sem Nome';$('heroName').value=n;g.name=n;log('Nome do herói atualizado para '+n+'.');update()}
+function dismissEntry(){const e=$('entryAnimation');if(e){e.style.animation='fadeAway .25s forwards';setTimeout(()=>e.remove(),280);}}
+function showTab(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));const target=$(id);if(target)target.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(id==='missions')renderMissions();if(id==='ranking')renderRanking();if(id==='chat')renderPlayerChat();update()}
+function specialMission(){if(g.energy<5)return log('Energia insuficiente para o desafio especial.');spendEnergy(5);if(Math.random()<.75){g.coins+=75;addXP(90);log('✨ Desafio especial vencido! +90 XP e +75 moedas.')}else log('💥 Desafio especial não concluído. Tente novamente!');update()}
+function choosePartner(name){g.partner=name;$('partnerStatus').textContent='Parceiro escolhido: '+name;log('🛡️ '+name+' agora faz parte do seu time.');update()}
+try{let old=JSON.parse(localStorage.getItem('hlrpg'));if(old)g={...g,...old,level:old.level||1,xp:old.xp||0,completedMissions:old.completedMissions||[],skillPoints:old.skillPoints||0,health:old.health||100,energy:Math.min(100,old.energy??100),lastEnergyAt:old.lastEnergyAt||Date.now(),activeBoost:old.activeBoost||null,activeTask:old.activeTask||null,workShift:old.workShift||null,equipment:old.equipment||{},gearOwned:old.gearOwned||old.items||[],name:old.name||'Capitão Café',team:old.team||null,playerChat:old.playerChat||{global:[],team:[]}}}catch(e){}if($('heroName'))$('heroName').addEventListener('input',()=>$('displayName').textContent=$('heroName').value);if(g.partner&&$('partnerStatus'))$('partnerStatus').textContent='Parceiro escolhido: '+g.partner;update();renderMissions();renderActivityTimers();setTimeout(dismissEntry,3400);
+setInterval(()=>{const now=Date.now(),t=g.activeTask;if(t&&now>=t.endsAt){if(t.type==='mission')finishMissionTask();else if(t.type==='training')finishTraining();}if(g.workShift&&now>=g.workShift.endsAt){const w=g.workShift,earned=Math.floor((w.endsAt-w.startedAt)/3600000*w.rate);g.coins+=earned;g.workShift=null;log('⏰ Turno concluído! Pagamento recebido: '+earned+' moedas.');update();}if(g.activeBoost&&now>=g.activeBoost.endsAt){g.activeBoost=null;log('⚡ O energético terminou.');}renderActivityTimers();localStorage.setItem('hlrpg',JSON.stringify(g));},1000);
+</script></body></html>
